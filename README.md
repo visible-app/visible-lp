@@ -2,16 +2,25 @@
 
 https://visible-app.github.io/visible-lp/
 
-1ページだけの静的なサイトです（GitHub Pages）。
+1ページだけの静的なサイトです（GitHub Pages）。見た目と動きは `index.html` の中にすべて入っています（12/15 に作り直し）。
 
 ## よく変えるところ
 
-- **App Store のリンク**：`main.js` の先頭にある `release.appStoreUrl`。ヘッダーの「App Storeで配信中」と、動画の下の「App Storeで入手する」（`data-store`）が、このリンクに飛びます。空にすると、ヘッダーは文字だけ、ボタンはメール登録の欄（#signup）に飛びます。
-- **期間限定の案内（年額プランの初年度2,200円など）**：`index.html` の動画の下のリスト（`hero-notes`）。期限のある行には `data-until="2026-11-24"` のように日付を付けると、その日の日本時間23:59:59を過ぎたら自動で隠れます。新しい案内に替えるときは、文と日付の両方を直す。
-- **メールでのお知らせの欄**：見出し・ボタン・注意書きは `index.html` の `#signup`。登録後に出る文は `main.js` の `thanks`。登録先は Kit のフォーム（10083551）です。
-- **ページのタイトルと説明（リンクのカードの文も）**：`index.html` の `<title>`、`description`、`og:title`・`og:description`、`twitter:title`・`twitter:description`。6つとも同じ文にそろえる。
-- **30秒の動画を差し替える**：`assets/visible-30s.mp4`（と、読み込み中に出す最初の1コマ `assets/visible-30s-poster.jpg`）を同じ名前で置き換える。
-- **①②③のコマ送り**：`assets/flow/00.jpg …`。枚数を変えたら `main.js` の `flow.frames` も直す。
+- **App Store のリンク**：`index.html` の `https://apps.apple.com/jp/app/id6822317740`（ヘッダーの「ダウンロード」と、2つの「App Storeからダウンロード」の3か所）。
+- **サポート・プライバシーポリシー・利用規約**：`index.html` の一番下（`footer`）。
+- **メールでのお知らせの欄**：見出しと説明は `index.html` の「新しい版のお知らせ」。登録後に出る文と送る処理は `signup.js`（Kit のフォーム 10083551）。
+- **ページのタイトルと説明（リンクのカードの文も）**：`index.html` の `<title>`、`description`、`og:title`・`og:description`。
 - **リンクのカードの画像**：`assets/og.jpg`（1200×630）。
+- **アイコン**：`assets/icon.png`（アプリのアイコンと同じ物）。
 
-素材（動画・コマ送り・カードの画像）は、アプリ側の宣伝動画のしくみ（非公開）から書き出しています。
+## iPhone の画面の収録
+
+4台の iPhone（最初の画面・分ける・置く・長押し）は、次のファイルがあれば本物の画面収録を流します。ない間は、描いた画面が代わりに動きます。ファイル名とフォルダは変えないでください。
+
+- `assets/lp/hero.mp4`・`split.mp4`・`place.mp4`・`hold.mp4`
+- 最初のコマ（読み込み中・「動きを減らす」の設定の時に出す）：`assets/lp/hero.jpg`・`split.jpg`・`place.jpg`・`hold.jpg`
+
+## 今は使っていない物（消さずに残している）
+
+- `assets/visible-30s.mp4`・`assets/visible-30s-poster.jpg`：前の30秒の動画
+- `main.js`・`styles.css`・`assets/flow/`・`assets/favicon.png`・`assets/apple-touch-icon.png`：前のページの物
