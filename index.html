@@ -1,181 +1,1015 @@
 <!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Visible｜「やる理由」を、見失わない。</title>
-  <meta name="description" content="やることに追われるうちに、何のためにやっていたのかが見えなくなる。Visibleは、目的と今日のタスクを一本の金の線でつないで、いつでも「何のため」に戻れるiPhoneアプリです。">
-  <meta name="theme-color" content="#151C26">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visible｜大きな目標を、今日できる大きさに。</title>
+<meta name="description" content="大きな目標を分けて、今日の予定に置くだけ。目標から今日のタスクまでが1本でつながるiPhoneアプリ。無料で使い始められます。">
+<meta property="og:title" content="Visible｜大きな目標を、今日できる大きさに。">
+<meta property="og:description" content="大きな目標を分けて、今日の予定に置くだけ。目標から今日のタスクまでが1本でつながるiPhoneアプリ。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://visible-app.github.io/visible-lp/">
+<meta property="og:image" content="https://visible-app.github.io/visible-lp/assets/og.jpg">
+<meta property="og:site_name" content="Visible">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF">
+<!--
+  Google Analytics 4 (official gtag.js): page views, and one generate_lead
+  per Kit sign-up that went through (signup.js). No email address or other
+  personal data is ever passed to it. The page works the same without it.
+-->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-V14GR7G7ZE"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  gtag("js", new Date());
+  gtag("config", "G-V14GR7G7ZE", { allow_google_signals: false, allow_ad_personalization_signals: false });
+</script>
+<link rel="icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cobalt:#2F6BFF;
+  --cobalt-deep:#1F58EB;
+  --cobalt-soft:#EEF3FF;
+  --paper:#FFFFFF;
+  --mist:#F5F7FB;
+  --ink:#1A1D24;
+  --mute:#667085;
+  --hair:#E4E8F0;
+  --pink:#FF8FB0;
+  --orange:#FFB347;
+  --teal:#4FD6C6;
+  --green:#0C9A5E;
+  --gutter:16px;
+  --rx:22px;          /* 線の位置（左からの距離） */
+  --pad:52px;         /* 線の右に本文が始まる位置 */
+  --spring:cubic-bezier(.2,1.35,.35,1);
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+@media (min-width:900px){:root{--rx:30px;--pad:96px}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+  font-size:16px;line-height:1.8;letter-spacing:.03em;overflow-x:hidden;
+}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px;border-radius:8px}
+.wrap{position:relative;max-width:1120px;margin:0 auto;padding:0 var(--gutter) 0 calc(var(--gutter) + var(--pad))}
 
-  <!-- The card shown when the link is shared (X, LINE, …). -->
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://visible-app.github.io/visible-lp/">
-  <meta property="og:site_name" content="Visible">
-  <meta property="og:title" content="Visible｜「やる理由」を、見失わない。">
-  <meta property="og:description" content="やることに追われるうちに、何のためにやっていたのかが見えなくなる。Visibleは、目的と今日のタスクを一本の金の線でつないで、いつでも「何のため」に戻れるiPhoneアプリです。">
-  <meta property="og:image" content="https://visible-app.github.io/visible-lp/assets/og.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:locale" content="ja_JP">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Visible｜「やる理由」を、見失わない。">
-  <meta name="twitter:description" content="やることに追われるうちに、何のためにやっていたのかが見えなくなる。Visibleは、目的と今日のタスクを一本の金の線でつないで、いつでも「何のため」に戻れるiPhoneアプリです。">
-  <meta name="twitter:image" content="https://visible-app.github.io/visible-lp/assets/og.jpg">
+/* ===== header ===== */
+.top{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .25s ease, box-shadow .25s ease}
+.top.on{background:rgba(255,255,255,.9);backdrop-filter:saturate(1.5) blur(14px);-webkit-backdrop-filter:saturate(1.5) blur(14px);box-shadow:0 1px 0 var(--hair)}
+.top .in{max-width:1120px;margin:0 auto;padding:0 var(--gutter);height:64px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;font-size:20px;letter-spacing:.01em}
+.brand img{width:30px;height:30px;border-radius:8px;border:1px solid var(--hair);background:#fff}
+.dl{display:inline-flex;align-items:center;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:9px 18px;border-radius:999px;transition:transform .15s var(--spring), background .2s ease}
+.dl:hover{background:var(--cobalt)}
+.dl:active{transform:scale(.94)}
 
-  <!--
-    Google Analytics 4 (official gtag.js): page views, and one generate_lead
-    per Kit sign-up that went through (main.js). No email address or other
-    personal data is ever passed to it. The page works the same without it.
-  -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-V14GR7G7ZE"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag("js", new Date());
-    gtag("config", "G-V14GR7G7ZE", { allow_google_signals: false, allow_ad_personalization_signals: false });
-  </script>
+/* ===== the line (page-wide) ===== */
+.railbox{position:absolute;inset:0;pointer-events:none;z-index:3}
+.railbox .wrap{height:100%}
+.track,.fill{position:absolute;left:calc(var(--gutter) + var(--rx) - 2px);width:4px;border-radius:4px}
+.track{background:var(--hair)}
+.fill{background:var(--cobalt);transform-origin:top;transform:scaleY(0);will-change:transform}
+.head{position:absolute;will-change:transform;left:calc(var(--gutter) + var(--rx) - 9px);width:18px;height:18px;margin-top:-9px;border-radius:50%;background:var(--cobalt);box-shadow:0 0 0 6px rgba(47,107,255,.16),0 0 24px 4px rgba(47,107,255,.35)}
+.head::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--cobalt);opacity:.5;animation:ping 1.8s ease-out infinite}
+@keyframes ping{from{transform:scale(.6);opacity:.6}to{transform:scale(2.2);opacity:0}}
+.node{position:absolute;left:calc(var(--gutter) + var(--rx) - 11px);width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--hair);z-index:4;transition:border-color .3s ease, transform .5s var(--spring), background .3s ease}
+.node.lit{border-color:var(--c,var(--cobalt));transform:scale(1.18)}
+.node.lit.solid{background:var(--c,var(--cobalt))}
+.node.big{width:30px;height:30px;left:calc(var(--gutter) + var(--rx) - 15px);border-width:4px}
 
-  <link rel="icon" type="image/png" href="assets/favicon.png">
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+/* ===== shared phone ===== */
+.phone{position:relative;width:min(270px,74vw);aspect-ratio:9/19.3;background:#15171C;border-radius:46px;padding:9px;box-shadow:0 40px 80px -30px rgba(15,30,80,.45),0 0 0 1.5px #2a2d35 inset;flex:none}
+.phone .scr{position:relative;width:100%;height:100%;background:#fff;border-radius:38px;overflow:hidden;color:var(--ink);font-size:11px;line-height:1.45;letter-spacing:.01em}
+.phone .island{position:absolute;top:9px;left:50%;width:34%;height:22px;margin-left:-17%;background:#000;border-radius:20px;z-index:9}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:12px 22px 0;font-weight:700;font-size:11px;height:36px}
+.bar i{display:inline-block;width:22px;height:9px;border:1.5px solid var(--ink);border-radius:3px;position:relative}
+.bar i::after{content:"";position:absolute;inset:1px;right:4px;background:var(--ink);border-radius:1px}
+
+/* outline bits */
+.o-head{margin:6px 12px 8px;padding:10px 12px;border-radius:14px;background:var(--cobalt);color:#fff}
+.o-head b{display:block;font-size:12.5px;font-weight:900;line-height:1.35}
+.o-head small{display:block;font-size:9.5px;opacity:.85;margin-top:2px;font-variant-numeric:tabular-nums}
+.o-head .pb{height:5px;background:rgba(255,255,255,.3);border-radius:4px;margin-top:7px;overflow:hidden}
+.o-head .pb i{display:block;width:var(--pw,8%);height:100%;background:#fff;border-radius:4px;transition:width 1.2s var(--ease)}
+.o-list{padding:2px 14px}
+.o-mid{position:relative;padding:7px 0 3px 12px;font-weight:700;font-size:11.5px}
+.o-mid::before{content:"";position:absolute;left:0;top:12px;width:5px;height:5px;border-radius:3px;background:var(--c)}
+.o-mid .ln{display:block;height:3px;border-radius:3px;background:var(--hair);margin-top:4px;width:70%;overflow:hidden}
+.o-mid .ln::after{content:"";display:block;height:100%;width:var(--w,0%);background:var(--c);border-radius:3px}
+.o-task{display:flex;align-items:center;gap:7px;padding:4px 0 4px 18px;border-left:2px solid var(--c);margin-left:13px;font-size:11px}
+.o-task::before{content:"";width:10px;height:10px;border-radius:50%;border:1.5px solid #B9C0CC;flex:none}
+.o-task.done{color:var(--mute);text-decoration:line-through}
+.o-task.done::before{background:var(--c);border-color:var(--c)}
+
+/* timeline bits */
+.t-date{padding:6px 16px 2px;font-weight:900;font-size:16px}
+.t-date small{display:block;font-weight:500;font-size:9.5px;color:var(--mute)}
+.t-list{position:relative;padding:6px 14px 0}
+.t-list::before{content:"";position:absolute;left:52px;top:14px;bottom:0;width:2px;background:var(--hair)}
+.t-row{position:relative;display:grid;grid-template-columns:32px 14px 1fr;gap:6px;align-items:start;padding:7px 0;border-radius:12px;transition:background .4s ease}
+.t-row time{font-weight:700;font-size:10px;color:var(--mute);font-variant-numeric:tabular-nums;padding-top:1px}
+.t-row .dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--c);background:#fff;margin-top:1px;position:relative;z-index:1;transition:background .3s ease, transform .4s var(--spring)}
+.t-row.done .dot{background:var(--c)}
+.t-row b{display:block;font-weight:700;font-size:11.5px}
+.t-row em{display:block;font-style:normal;font-size:9.5px;color:var(--mute)}
+.t-row.done b{color:var(--mute);text-decoration:line-through}
+.t-row.now{background:var(--cobalt-soft);margin:2px -6px;padding:9px 6px}
+.t-row.now time{color:var(--cobalt)}
+.t-row.empty b{color:#B9C0CC;font-weight:500}
+.t-row.empty .dot{border-style:dashed;border-color:#B9C0CC}
+
+/* ===== hero ===== */
+.hero{position:relative;padding:120px 0 96px;overflow:hidden}
+.hero .grid{display:grid;grid-template-columns:1fr;gap:56px;align-items:center}
+@media (min-width:900px){.hero{padding:150px 0 120px}.hero .grid{grid-template-columns:1.1fr 1fr}}
+.hero h1{margin:0;font-weight:900;font-size:clamp(40px,10.4vw,76px);line-height:1.2;letter-spacing:.01em}
+.hero h1 .l{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .l span{display:block;white-space:nowrap;transform:translateY(110%);animation:up 1s var(--ease) forwards}
+.hero h1 .l:nth-child(2) span{animation-delay:.12s}
+.hero h1 .l:nth-child(3) span{animation-delay:.24s}
+@keyframes up{to{transform:none}}
+.hero .sub{margin:28px 0 36px;max-width:26em;color:var(--mute);font-size:17px;opacity:0;animation:fade .8s .55s ease forwards}
+.hero .cta{opacity:0;animation:fade .8s .7s ease forwards}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.badge{display:inline-flex;align-items:center;gap:10px;background:#000;color:#fff;text-decoration:none;padding:10px 22px 10px 16px;border-radius:14px;line-height:1.15;transition:transform .15s var(--spring), box-shadow .2s ease}
+.badge:hover{box-shadow:0 10px 24px -8px rgba(0,0,0,.45)}
+.badge:active{transform:scale(.95)}
+.badge svg{width:26px;height:26px;flex:none}
+.badge span{display:block;font-size:11px;font-weight:500;letter-spacing:.04em}
+.badge b{display:block;font-size:20px;font-weight:700}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
+.cta small{color:var(--mute);font-size:14px}
+
+/* hero phone: live demo */
+.demo-wrap{display:flex;justify-content:center;opacity:0;animation:rise 1.1s .35s var(--ease) forwards}
+@keyframes rise{from{opacity:0;transform:translateY(40px) scale(.97)}to{opacity:1;transform:none}}
+.demo .slide{position:absolute;inset:36px 0 0 0;transition:transform .9s var(--ease), opacity .6s ease}
+.demo .sA{transform:none}
+.demo .sB{transform:translateX(100%)}
+.demo.to-b .sA{transform:translateX(-28%);opacity:0}
+.demo.to-b .sB{transform:none}
+.demo .o-mid,.demo .o-task{opacity:0;transform:translateX(-10px);transition:opacity .45s ease, transform .55s var(--spring)}
+.demo .o-mid,.demo .o-task{transition-delay:var(--d,0s)}
+.demo.m1 .o-mid{opacity:1;transform:none}
+.demo.m2 .o-task{opacity:1;transform:none}
+.demo .split-tag{position:absolute;left:50%;top:124px;transform:translate(-50%,6px);background:var(--ink);color:#fff;font-size:10px;font-weight:700;border-radius:999px;padding:3px 10px;opacity:0;transition:opacity .3s ease, transform .4s var(--spring);white-space:nowrap}
+.demo.m1 .split-tag{opacity:1;transform:translate(-50%,0)}
+.demo.m2 .split-tag{opacity:0}
+.demo .hl{position:relative}
+.demo .hl::after{content:"";position:absolute;inset:-2px -6px -2px 12px;border-radius:8px;background:rgba(47,107,255,.12);opacity:0;transition:opacity .3s ease}
+.demo.pick .hl::after{opacity:1}
+.fly{position:absolute;z-index:8;left:0;top:0;padding:7px 11px 7px 26px;background:#fff;border-radius:12px;font-weight:700;font-size:11.5px;box-shadow:0 14px 30px -10px rgba(15,40,120,.45),0 0 0 1px rgba(15,40,120,.06);opacity:0;pointer-events:none;white-space:nowrap}
+.fly::before{content:"";position:absolute;left:9px;top:50%;width:10px;height:10px;margin-top:-6px;border-radius:50%;border:2px solid var(--pink)}
+.demo .slot7 b,.demo .slot7 em{transition:opacity .3s ease}
+.demo:not(.landed) .slot7 b,.demo:not(.landed) .slot7 em{opacity:0}
+.demo:not(.landed) .slot7 .dot{border-style:dashed;border-color:#B9C0CC}
+.demo .slot7 .ghost{position:absolute;left:52px;top:6px;right:0;font-size:10px;color:#B9C0CC;transition:opacity .2s ease}
+.demo.landed .slot7 .ghost{opacity:0}
+.demo.landed .slot7{background:var(--cobalt-soft)}
+.demo.landed .slot7 .dot{transform:scale(1.25)}
+.demo.done .slot7 .dot{background:var(--cobalt)}
+.demo.done .slot7 b{color:var(--mute);text-decoration:line-through}
+.demo .burst{position:absolute;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;border:2px solid var(--cobalt);opacity:0;pointer-events:none;z-index:7}
+.demo.done .burst{animation:burst .7s ease-out}
+@keyframes burst{from{opacity:.8;transform:scale(.2)}to{opacity:0;transform:scale(1.6)}}
+
+/* ===== section base ===== */
+.sec{position:relative;padding:112px 0}
+.sec.mist{background:var(--mist)}
+.sec.soft{background:var(--cobalt-soft)}
+.h2{margin:0 0 22px;font-weight:900;font-size:clamp(30px,7.8vw,50px);line-height:1.32;letter-spacing:.01em}
+.h2 .l{display:block;white-space:nowrap}
+.p{margin:0;max-width:30em;color:var(--mute);font-size:17px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease, transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
+
+/* ===== too big to fit ===== */
+.fit{position:relative;margin-top:56px;max-width:560px;height:380px}
+.slotbox{position:absolute;left:0;right:0;top:120px;height:86px;border:2px dashed #C9D0DC;border-radius:20px;transition:border-color .5s ease, background .5s ease}
+.slotbox .tm{position:absolute;left:18px;top:-13px;background:var(--mist);padding:0 8px;font-weight:900;font-size:15px;color:var(--mute);font-variant-numeric:tabular-nums;transition:color .4s ease}
+.slotbox .cap{position:absolute;right:16px;bottom:-30px;font-size:13px;font-weight:700;color:var(--mute);transition:opacity .3s ease}
+.fit.ok .slotbox{border:2px solid var(--cobalt);background:#fff}
+.fit.ok .slotbox .tm{color:var(--cobalt)}
+.fit .cap.a{opacity:1}.fit.ok .cap.a{opacity:0}
+.fit .cap.b{opacity:0;color:var(--cobalt)}.fit.ok .cap.b{opacity:1}
+.bigchip{
+  position:absolute;left:-6%;top:104px;width:112%;height:118px;border-radius:26px;background:var(--ink);color:#fff;
+  display:flex;align-items:center;padding:0 28px;font-weight:900;font-size:clamp(22px,6vw,32px);line-height:1.3;
+  box-shadow:0 30px 60px -24px rgba(10,20,50,.5);
+  transition:transform .7s var(--ease), opacity .5s ease, border-radius .5s ease;
+  animation:wobble 2.6s ease-in-out infinite;
+}
+@keyframes wobble{0%,100%{rotate:-1.2deg}50%{rotate:1.2deg}}
+.fit.ok .bigchip{transform:scale(.3);opacity:0;animation:none}
+.chip{
+  position:absolute;left:50%;top:150px;display:flex;align-items:center;gap:10px;
+  padding:12px 18px 12px 16px;border-radius:16px;background:#fff;font-weight:700;font-size:16px;white-space:nowrap;
+  box-shadow:0 14px 30px -12px rgba(15,40,120,.35),0 0 0 1px rgba(15,40,120,.06);
+  transform:translate(-50%,0) scale(.4);opacity:0;
+  transition:transform .9s var(--spring), opacity .4s ease;
+}
+.chip i{width:14px;height:14px;border-radius:50%;border:2.5px solid var(--pink);flex:none}
+.chip small{font-size:12px;color:var(--mute);font-weight:500}
+.fit.ok .chip{opacity:1}
+.fit.ok .c1{transform:translate(calc(-50% + 0px),-8px) scale(1);left:50%;transition-delay:.25s}
+.fit.ok .c2{transform:translate(-50%,0) scale(1);left:30%;top:250px;transition-delay:.35s}
+.fit.ok .c3{transform:translate(-50%,0) scale(1);left:70%;top:310px;transition-delay:.45s}
+@media (max-width:480px){.fit.ok .c2{left:36%}.fit.ok .c3{left:62%}}
+
+/* ===== feature rows ===== */
+.feat .grid{display:grid;grid-template-columns:1fr;gap:56px;align-items:center}
+@media (min-width:900px){.feat .grid{grid-template-columns:1fr 1fr;gap:72px}.feat.flip .copy{order:2}}
+.feat .stagebox{position:relative;display:flex;justify-content:center}
+.feat .copy ul{list-style:none;margin:24px 0 0;padding:0;font-size:15px;font-weight:700}
+.feat .copy li{display:flex;gap:10px;align-items:center;padding:5px 0}
+.feat .copy li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cobalt);flex:none}
+
+/* 分ける: outline grows */
+.grow .o-mid,.grow .o-task{opacity:0;transform:translateY(-6px);transition:opacity .45s ease, transform .6s var(--spring)}
+.grow.go .o-mid,.grow.go .o-task{opacity:1;transform:none}
+.grow.go .o-list > :nth-child(1){transition-delay:.2s}
+.grow.go .o-list > :nth-child(2){transition-delay:.45s}
+.grow.go .o-list > :nth-child(3){transition-delay:.55s}
+.grow.go .o-list > :nth-child(4){transition-delay:.65s}
+.grow.go .o-list > :nth-child(5){transition-delay:.75s}
+.grow.go .o-list > :nth-child(6){transition-delay:.95s}
+.grow.go .o-list > :nth-child(7){transition-delay:1.1s}
+.grow.go .o-list > :nth-child(8){transition-delay:1.25s}
+.callout{
+  position:absolute;z-index:6;background:#fff;border-radius:18px;padding:14px 16px;min-width:200px;
+  box-shadow:0 24px 50px -18px rgba(15,40,120,.4),0 0 0 1px rgba(15,40,120,.06);
+  opacity:0;transform:translateY(14px) scale(.94);transition:opacity .5s ease, transform .7s var(--spring);
+}
+.callout.in{opacity:1;transform:none}
+.callout small{display:block;font-size:12px;font-weight:700;color:var(--mute)}
+.callout b{display:block;font-size:16px;font-weight:900;line-height:1.45}
+.callout em{display:block;font-style:normal;font-size:12px;font-weight:700;color:var(--cobalt);margin-top:2px}
+.callout .q{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.callout .q span{font-size:11px;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--mist);color:var(--ink)}
+.callout .q span.on{background:var(--cobalt);color:#fff}
+
+/* 置く: drag into the day */
+.drag .tray{position:absolute;left:12px;right:12px;bottom:14px;padding:10px 12px;border-radius:18px;background:var(--mist);font-size:10px;font-weight:700;color:var(--mute)}
+.drag .tray .tk{display:flex;align-items:center;gap:6px;margin-top:6px;padding:7px 10px;background:#fff;border-radius:10px;color:var(--ink);font-size:11.5px;box-shadow:0 0 0 1px var(--hair)}
+.drag .tray .tk::before{content:"";width:10px;height:10px;border-radius:50%;border:2px solid var(--pink)}
+.drag .tray .tk.gone{opacity:.25}
+.finger{position:absolute;z-index:9;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(26,29,36,.18);border:2px solid rgba(255,255,255,.9);box-shadow:0 4px 12px rgba(0,0,0,.2);opacity:0;pointer-events:none}
+.finger.press{transform:scale(.8)}
+.drag .slot7 b,.drag .slot7 em{opacity:0;transition:opacity .3s ease}
+.drag .slot7 .dot{border-style:dashed;border-color:#B9C0CC}
+.drag .slot7 .ghost{position:absolute;left:52px;top:7px;font-size:10px;color:#B9C0CC}
+.drag.landed .slot7 b,.drag.landed .slot7 em{opacity:1}
+.drag.landed .slot7 .ghost{opacity:0}
+.drag.landed .slot7{background:var(--cobalt-soft)}
+.drag.landed .slot7 .dot{border-style:solid;border-color:var(--cobalt)}
+.drag.done .slot7 .dot{background:var(--cobalt)}
+
+/* 戻る: long press → path */
+.hold .dim{position:absolute;inset:0;background:rgba(15,20,35,.35);opacity:0;transition:opacity .4s ease;z-index:5}
+.hold.open .dim{opacity:1}
+.hold .ring{position:absolute;z-index:9;width:80px;height:80px;margin:-40px 0 0 -40px;border-radius:50%;opacity:0;pointer-events:none;
+  background:conic-gradient(var(--cobalt) calc(var(--hp,0)*1turn), transparent 0);
+  -webkit-mask:radial-gradient(circle,transparent 30px,#000 31px,#000 34px,transparent 35px);mask:radial-gradient(circle,transparent 30px,#000 31px,#000 34px,transparent 35px)}
+.hold .sheet{position:absolute;left:8px;right:8px;bottom:8px;z-index:6;background:#fff;border-radius:30px;padding:22px 20px 26px;transform:translateY(105%);transition:transform .7s var(--spring)}
+.hold.open .sheet{transform:none}
+.sheet small{display:block;font-size:10px;font-weight:700;color:var(--mute);margin-bottom:12px}
+.sheet ol{list-style:none;margin:0;padding:0 0 0 22px;position:relative}
+.sheet ol::before{content:"";position:absolute;left:6px;top:10px;width:3px;height:calc(100% - 20px);border-radius:3px;background:var(--cobalt);transform-origin:top;transform:scaleY(0);transition:transform 1s var(--ease) .35s}
+.hold.open .sheet ol::before{transform:none}
+.sheet li{position:relative;padding:6px 0;font-weight:700;font-size:12.5px;opacity:0;transform:translateX(-8px);transition:opacity .4s ease, transform .5s var(--spring)}
+.sheet li::before{content:"";position:absolute;left:-21px;top:10px;width:12px;height:12px;border-radius:50%;background:#fff;border:2.5px solid var(--c,var(--cobalt))}
+.sheet li span{display:block;font-size:9.5px;font-weight:500;color:var(--mute)}
+.hold.open .sheet li{opacity:1;transform:none}
+.hold.open .sheet li:nth-child(1){transition-delay:.4s}
+.hold.open .sheet li:nth-child(2){transition-delay:.75s}
+.hold.open .sheet li:nth-child(3){transition-delay:1.1s}
+.sheet li:last-child{color:var(--cobalt)}
+.sheet li:last-child::before{background:var(--cobalt)}
+
+/* ===== habits ===== */
+.heat{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;max-width:420px;margin-top:40px}
+.heat .wd{font-size:12px;font-weight:700;color:var(--mute);text-align:center}
+.heat .cell{aspect-ratio:1;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--hair);transform:scale(.6);opacity:.6;transition:background .3s ease, transform .5s var(--spring), opacity .3s ease}
+.heat.go .cell{transform:none;opacity:1}
+.heat .cell.on{background:var(--c,var(--cobalt));box-shadow:none}
+.heat .cell.miss{box-shadow:inset 0 0 0 1.5px #C9D0DC}
+.heat .cell.today{box-shadow:inset 0 0 0 2.5px var(--cobalt)}
+.heat .cell.today.on{box-shadow:0 0 0 4px rgba(47,107,255,.2)}
+.habit-row{display:flex;align-items:center;gap:14px;margin-top:28px;max-width:420px;padding:16px 18px;background:#fff;border-radius:20px;box-shadow:0 14px 36px -20px rgba(15,40,120,.3)}
+.habit-row .ck{width:30px;height:30px;border-radius:50%;border:3px solid var(--cobalt);position:relative;flex:none;transition:background .3s ease}
+.habit-row .ck::after{content:"";position:absolute;left:8px;top:3px;width:7px;height:13px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) scale(0);transition:transform .35s var(--spring) .1s}
+.habit-row.on .ck{background:var(--cobalt)}
+.habit-row.on .ck::after{transform:rotate(45deg) scale(1)}
+.habit-row > span:nth-child(2){min-width:0;flex:1}
+.habit-row b{display:block;font-size:16px;font-weight:900}
+.habit-row span{display:block;font-size:12px;color:var(--mute)}
+.habit-row .cnt{margin-left:auto;white-space:nowrap;text-align:right;font-weight:900;font-size:22px;font-variant-numeric:tabular-nums;line-height:1.1}
+.habit-row .cnt small{display:block;font-size:11px;font-weight:700;color:var(--mute)}
+
+/* ===== more ===== */
+.list{margin-top:40px;border-top:1px solid var(--hair);max-width:820px}
+.list div{display:grid;grid-template-columns:1fr;gap:2px;padding:20px 0;border-bottom:1px solid var(--hair)}
+@media (min-width:720px){.list div{grid-template-columns:12em 1fr;gap:24px;align-items:baseline}}
+.list b{font-size:18px;font-weight:900}
+.list p{margin:0;color:var(--mute);font-size:15px}
+.tagpro{display:inline-block;margin-left:8px;font-size:11px;font-weight:700;color:var(--cobalt);border:1.5px solid var(--cobalt);border-radius:6px;padding:0 6px;vertical-align:3px}
+
+/* ===== pricing ===== */
+.price-grid{display:grid;grid-template-columns:1fr;gap:20px;margin-top:44px;max-width:880px}
+@media (min-width:820px){.price-grid{grid-template-columns:.85fr 1.15fr}}
+.pc{position:relative;border-radius:28px;padding:28px 26px}
+.pc.free{background:#fff;box-shadow:inset 0 0 0 1.5px var(--hair)}
+.pc.pro{background:var(--ink);color:#fff}
+.pc h3{margin:0;font-size:18px;font-weight:900}
+.pc .big{display:flex;align-items:baseline;gap:4px;margin:12px 0 4px;font-weight:900;line-height:1}
+.pc .big b{font-size:76px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.pc .big .u{font-size:22px}
+.pc .big .per{font-size:18px;opacity:.6}
+.pc .big .pre{font-size:20px}
+.pc .note{margin:0;font-size:14px;opacity:.7}
+.pc ul{list-style:none;margin:20px 0 0;padding:18px 0 0;border-top:1px solid rgba(128,140,160,.25)}
+.pc li{position:relative;padding:5px 0 5px 28px;font-size:15px}
+.pc li::before{content:"";position:absolute;left:4px;top:10px;width:7px;height:13px;border:solid var(--cobalt);border-width:0 3px 3px 0;transform:rotate(45deg)}
+.pc.pro li::before{border-color:#8FB0FF}
+.plans3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+.plans3 div{border-radius:16px;padding:10px 12px;background:rgba(255,255,255,.08);font-size:12px}
+.plans3 div b{display:block;font-size:17px;font-weight:900;font-variant-numeric:tabular-nums}
+.plans3 div.main{background:var(--cobalt)}
+.trial{display:inline-block;margin-top:2px;font-size:12px;font-weight:700;color:#fff;background:var(--cobalt);border-radius:999px;padding:3px 12px}
+.fine{max-width:880px;margin:18px 0 0;font-size:13px;color:var(--mute)}
+
+/* ===== faq ===== */
+.faq{margin-top:36px;border-top:1px solid var(--hair);max-width:820px}
+details{border-bottom:1px solid var(--hair)}
+summary{list-style:none;cursor:pointer;position:relative;padding:22px 48px 22px 0;font-weight:700;font-size:17px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:8px;top:50%;width:11px;height:11px;margin-top:-9px;border-right:2.5px solid var(--cobalt);border-bottom:2.5px solid var(--cobalt);transform:rotate(45deg);transition:transform .35s var(--spring)}
+details[open] summary::after{transform:rotate(225deg);margin-top:-3px}
+details p{margin:-8px 0 22px;color:var(--mute);font-size:15px;max-width:40em}
+
+/* ===== the end of the line: today ===== */
+.today-sec{position:relative;padding:120px 0 96px}
+.today-card{margin-top:36px;max-width:520px;background:#fff;border-radius:28px;padding:22px 22px 26px;box-shadow:0 30px 70px -30px rgba(15,40,120,.45),0 0 0 1px rgba(15,40,120,.05)}
+.today-card .hd{display:flex;justify-content:space-between;font-weight:900;font-size:18px}
+.today-card .hd span{font-size:13px;color:var(--mute);font-weight:700}
+.tc-row{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;margin-top:18px;padding:16px;border-radius:20px;background:var(--cobalt-soft)}
+.tc-row .c{width:26px;height:26px;border-radius:50%;border:3px solid var(--cobalt);margin-top:2px;position:relative}
+.tc-row .c::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid var(--cobalt);opacity:0;animation:ping 1.8s ease-out infinite}
+.tc-row time{display:block;font-size:13px;font-weight:900;color:var(--cobalt)}
+.tc-row b{display:block;font-size:22px;font-weight:900;line-height:1.35}
+.tc-row em{display:block;font-style:normal;font-size:13px;font-weight:700;color:var(--cobalt)}
+.today-card .cta{margin-top:22px}
+.mail{margin-top:64px;max-width:520px}
+.mail h3{margin:0;font-size:16px;font-weight:900}
+.mail p{margin:4px 0 14px;color:var(--mute);font-size:14px}
+
+/* ===== Kit のフォーム（今のページから移した物。白地・文字 #1A1D24・ボタン #2F6BFF・角丸 999px） ===== */
+.signup-form{display:flex;flex-wrap:wrap;gap:10px}
+.signup-form input[type=email]{flex:1 1 220px;min-width:0;height:52px;padding:0 22px;border:1.5px solid var(--hair);border-radius:999px;background:#fff;color:var(--ink);font:500 16px/1 inherit;font-family:inherit;letter-spacing:.02em;outline:none;transition:border-color .2s ease, box-shadow .2s ease}
+.signup-form input[type=email]::placeholder{color:#98A2B3}
+.signup-form input[type=email]:focus{border-color:var(--cobalt);box-shadow:0 0 0 4px rgba(47,107,255,.16)}
+.signup-form .button{flex:none;height:52px;padding:0 26px;border:0;border-radius:999px;background:var(--cobalt);color:#fff;font:700 15px/1 inherit;font-family:inherit;letter-spacing:.04em;cursor:pointer;transition:transform .15s var(--spring), background .2s ease}
+.signup-form .button:hover{background:var(--cobalt-deep)}
+.signup-form .button:active{transform:scale(.95)}
+.signup-form .button[disabled]{opacity:.6;cursor:default}
+.form-message{flex:1 0 100%;min-height:1.6em;margin:2px 0 0;font-size:14px;font-weight:700;color:var(--mute)}
+.form-message.is-success{color:var(--cobalt)}
+.form-message.is-error{color:#C4320A}
+.trap{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mail .notes{list-style:none;margin:10px 0 0;padding:0;color:var(--mute);font-size:13px}
+.guard{width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:0;border:1px solid var(--hair);border-radius:24px;background:#fff;color:var(--ink);overflow:auto}
+.guard::backdrop{background:rgba(26,29,36,.5)}
+.guard-panel{display:grid;gap:10px;padding:22px 18px 18px}
+.guard-title{margin:0;font-size:18px;font-weight:900}
+.guard-body{margin:0;color:var(--mute);font-size:14px;line-height:1.7}
+.guard-frame-box{width:100%;height:500px;overflow:hidden;border-radius:12px;background:#fff}
+.guard-frame{display:block;width:400px;height:500px;border:0;transform-origin:0 0}
+.guard-close{min-height:44px;border:1.5px solid var(--hair);border-radius:999px;background:#fff;color:var(--ink);font:700 15px/1 inherit;font-family:inherit;cursor:pointer}
+
+footer{border-top:1px solid var(--hair);padding:36px 0 56px;font-size:13px;color:var(--mute)}
+footer nav{display:flex;flex-wrap:wrap;gap:10px 24px;margin-bottom:12px;font-weight:700;color:var(--ink)}
+footer nav a{text-decoration:none}
+footer nav a:hover{color:var(--cobalt)}
+
+
+/* ===== 本物の画面収録（assets/lp/*.mp4 があれば、描いた画面の上に流す） ===== */
+.scr video.clip{position:absolute;left:0;top:36px;width:100%;height:calc(100% - 36px);object-fit:cover;object-position:top center;z-index:8;opacity:0;transition:opacity .5s ease;background:#fff}
+.scr.real video.clip{opacity:1}
+.scr.real .fly,.scr.real .finger,.scr.real .ring,.scr.real .dim,.scr.real .sheet,.scr.real .burst,.scr.real .split-tag{display:none}
+.callout.off{display:none}
+
+/* ===== reduced motion ===== */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  .hero h1 .l span,.hero .sub,.hero .cta,.demo-wrap{transform:none;opacity:1}
+  .rv{opacity:1;transform:none}
+}
+</style>
 </head>
 <body>
-  <header class="top">
-    <a class="brand" href="#top" aria-label="Visible"><img src="assets/icon.png" alt="" width="32" height="32"><span>Visible</span></a>
-    <!-- Release: becomes the App Store button while `release.appStoreUrl` is set in main.js. -->
-    <span class="release" data-release>App Storeで配信中</span>
-  </header>
 
-  <main id="top">
-    <!-- ① 4/9 -->
-    <section class="hero">
-      <h1 class="headline"><span class="ph">『<mark>やる理由</mark>』を、</span><span class="ph">見失わない。</span></h1>
-      <p class="lead"><span class="ph">やることに</span><span class="ph">追われるうちに、</span><span class="ph">何のために</span><span class="ph">やっていたのかが</span><span class="ph">見えなくなる。</span></p>
-      <p class="lead"><span class="ph">Visibleは、</span><span class="ph">目的と</span><span class="ph">今日のタスクを</span><span class="ph">一本の金の線で</span><span class="ph">つないで、</span><span class="ph">いつでも</span><span class="ph">「何のため」に</span><span class="ph">戻れる</span><span class="ph">iPhoneアプリです。</span></p>
-      <div class="video-frame">
-        <!-- The 30-second video: swap the file at assets/visible-30s.mp4 (and its first frame, assets/visible-30s-poster.jpg). -->
-        <video src="assets/visible-30s.mp4" poster="assets/visible-30s-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Visibleの紹介動画（音声なし）"></video>
+<header class="top" id="top">
+  <div class="in">
+    <a class="brand" href="#top"><img src="assets/icon.png" alt="" width="30" height="30">Visible</a>
+    <a class="dl" href="https://apps.apple.com/jp/app/id6822317740">ダウンロード</a>
+  </div>
+</header>
+
+<main id="main" style="position:relative">
+  <!-- ページを貫く1本の線 -->
+  <div class="railbox" aria-hidden="true"><div class="wrap">
+    <div class="track"></div><div class="fill"></div><div class="head"></div>
+  </div></div>
+
+  <!-- 目標（最初の画面） -->
+  <section class="hero">
+    <div class="wrap">
+      <span class="node big lit solid" data-node data-start style="top:6px"></span>
+      <div class="grid">
+        <div>
+          <h1><span class="l"><span>大きな目標を、</span></span><span class="l"><span>今日できる</span></span><span class="l"><span>大きさに。</span></span></h1>
+          <p class="sub">Visibleは、目標を分けて今日の予定に置くiPhoneアプリ。目標から今日のタスクまでが、1本でつながります。</p>
+          <div class="cta">
+            <a class="badge" href="https://apps.apple.com/jp/app/id6822317740" aria-label="App Storeからダウンロード">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.2.8c1.3 0 2.1-1.2 2.9-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.4-1-2.4-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>
+              <span>App Storeから<b>ダウンロード</b></span>
+            </a>
+            <small>iPhone向け・無料で始められます</small>
+          </div>
+        </div>
+
+        <div class="demo-wrap" aria-hidden="true">
+          <div class="phone"><div class="island"></div><div class="scr demo" id="demo" data-clip="hero">
+            <div class="bar"><span>9:41</span><i></i></div>
+            <div class="slide sA">
+              <div class="o-head"><b>2027年 英語を話せるようになる</b><small id="dpct">期限 2027年12月31日・0%</small><div class="pb"><i id="dbar" style="--pw:0%"></i></div></div>
+              <div class="split-tag">4つに分けました</div>
+              <div class="o-list">
+                <div class="o-mid" style="--c:var(--pink);--w:30%">1〜3月 基礎の単語と文法<span class="ln"></span></div>
+                <div class="o-task" style="--c:var(--pink)">単語帳を1冊決める</div>
+                <div class="o-task hl" style="--c:var(--pink);--d:.1s" id="dsrc">単語を20個</div>
+                <div class="o-task" style="--c:var(--pink);--d:.2s">文法を1章</div>
+                <div class="o-mid" style="--c:var(--orange);--d:.12s">4〜6月 聞き取り<span class="ln"></span></div>
+                <div class="o-mid" style="--c:var(--teal);--d:.24s">7〜9月 話す練習<span class="ln"></span></div>
+                <div class="o-mid" style="--c:var(--green);--d:.36s">10〜12月 英会話で30分話す<span class="ln"></span></div>
+              </div>
+            </div>
+            <div class="slide sB">
+              <div class="t-date">12月15日<small>火曜日・今日</small></div>
+              <div class="t-list">
+                <div class="t-row done" style="--c:var(--green)"><time>6:30</time><span class="dot"></span><span><b>走る</b><em>→ 毎朝走る習慣</em></span></div>
+                <div class="t-row slot7" id="dslot" style="--c:var(--cobalt)"><time>7:30</time><span class="dot"></span><span class="ghost">ここに置く</span><span><b>単語を20個</b><em>→ 2027年 英語を話せるようになる</em></span></div>
+                <div class="t-row" style="--c:var(--cobalt)"><time>12:30</time><span class="dot"></span><span><b>例文を音読10分</b><em>→ 2027年 英語を話せるようになる</em></span></div>
+                <div class="t-row" style="--c:var(--cobalt)"><time>21:00</time><span class="dot"></span><span><b>文法を1章</b><em>→ 2027年 英語を話せるようになる</em></span></div>
+                <div class="t-row" style="--c:var(--orange)"><time>22:00</time><span class="dot"></span><span><b>本を30分</b><em>→ 本を12冊読む</em></span></div>
+              </div>
+            </div>
+            <div class="fly" id="dfly">単語を20個</div>
+            <div class="burst" id="dburst"></div>
+          </div></div>
+        </div>
       </div>
-      <!-- Goes to the App Store while `release.appStoreUrl` is set in main.js (data-store). -->
-      <a class="button" href="#signup" data-store>App Storeで入手する</a>
-      <ul class="notes hero-notes" role="list">
-        <li>無料で始められます。</li>
-        <!-- data-until: hidden after 23:59:59 (Japan time) on that day (main.js). -->
-        <li data-until="2026-11-24"><span class="ph">11月24日まで、</span><span class="ph">年額プランが</span><span class="ph">初年度2,200円</span><span class="ph">（通常2,800円）。</span></li>
-      </ul>
-    </section>
+    </div>
+  </section>
 
-    <!-- ② 1/9 and 2/9 -->
-    <section class="section insight reveal">
-      <h2 class="title"><span class="ph">こんなこと、</span><span class="ph">ありませんか？</span></h2>
-      <ul class="choices" role="list">
-        <li><button type="button" class="choice" aria-pressed="false" data-heading="タスクだけが、目的から離れて残っていませんか？" data-body="作ったときは、理由があったはずです。"><span class="check" aria-hidden="true"></span><span>予定を見て「これ、何のためだっけ」と思う</span></button></li>
-        <li><button type="button" class="choice" aria-pressed="false" data-heading="どれも大事に見えて、どれも手につかない。" data-body="何のためかが見えないと、選べなくなります。"><span class="check" aria-hidden="true"></span><span>やることが多すぎて、どれも手につかない</span></button></li>
-        <li><button type="button" class="choice" aria-pressed="false" data-heading="動いたのに、前に進んだ気がしない。" data-body="やったことが、目的とつながって見えていないのかもしれません。"><span class="check" aria-hidden="true"></span><span>忙しかったのに、何も進んでいない気がする</span></button></li>
-        <li><button type="button" class="choice" aria-pressed="false" data-heading="目標と今日の予定のあいだが、空いていませんか？" data-body="そのあいだをつなぐ道筋が、見えていないだけかもしれません。"><span class="check" aria-hidden="true"></span><span>目標を立てても、毎日の予定とつながらない</span></button></li>
-        <li><button type="button" class="choice" aria-pressed="false" data-heading="整理したのに、動き出せない。" data-body="分かったことが、毎日の時間に落ちていないのかもしれません。"><span class="check" aria-hidden="true"></span><span>本やメモで整理しても、動き出せない</span></button></li>
-      </ul>
-      <div class="answer" aria-live="polite" hidden>
-        <p class="answer-heading"></p>
-        <p class="answer-body"></p>
+  <!-- 大きすぎて置けない -->
+  <section class="sec mist">
+    <div class="wrap">
+      <span class="node" data-node style="top:118px;--c:var(--pink)"></span>
+      <h2 class="h2 rv"><span class="l">大きな目標は、</span><span class="l">今日のどこにも</span><span class="l">置けない。</span></h2>
+      <p class="p rv d1">手帳に書いた「英語を話せるようになる」。でも、朝の20分に入れられるのは、それよりずっと小さなことです。</p>
+      <div class="fit" id="fit">
+        <div class="slotbox"><span class="tm">7:30〜7:50</span><span class="cap a">大きすぎて入らない</span><span class="cap b">分けたら、入った</span></div>
+        <div class="bigchip">英語を話せるようになる</div>
+        <div class="chip c1"><i></i>単語を20個<small>20分</small></div>
+        <div class="chip c2"><i></i>例文を音読<small>10分</small></div>
+        <div class="chip c3"><i></i>文法を1章<small>30分</small></div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- ③ 3/9 -->
-    <section class="section relief reveal">
-      <h2 class="title"><span class="ph">でも、</span><span class="ph">それはきっと、</span><span class="ph"><mark>あなたの</mark></span><span class="ph"><mark>せいじゃありません</mark>。</span></h2>
-      <p>続かないのは、動き出せないのは、そのタスクが何のためか、見えなくなっているから。</p>
-      <p>目的からタスクまでの道筋が、いつも全部見えていれば、きっと防げる。</p>
-    </section>
-
-    <!-- ④ 5/9 – 7/9, stepped through as the page scrolls -->
-    <section class="pillars" aria-labelledby="pillars-title">
-      <h2 class="title section-intro reveal" id="pillars-title"><span class="ph">タスクから</span><span class="ph">目的まで</span><span class="ph">常に見える</span><span class="ph">仕組みは、</span><span class="ph">主に<mark>この3つ</mark>。</span></h2>
-      <div class="pillars-track">
-        <div class="pillars-sticky">
-          <ol class="pillar-texts" role="list">
-            <li class="pillar is-active" data-part="0">
-              <p class="chip"><span>①</span>アウトラインで分ける</p>
-              <h3><span class="ph">目的から、</span><span class="ph">どこまでも</span><span class="ph">細かく</span><span class="ph">分けられる</span></h3>
-              <p>大きな目標も、今日できる大きさになるまで。何段でも分けられます。</p>
-            </li>
-            <li class="pillar" data-part="1">
-              <p class="chip"><span>②</span>タイムラインに置く</p>
-              <h3><span class="ph">どれだけ</span><span class="ph">分けても、</span><span class="ph">タスクには</span><span class="ph">目的が</span><span class="ph">付いたまま</span></h3>
-              <p>時間に置いたタスクにも、いつも「何のため」が見えています。</p>
-            </li>
-            <li class="pillar" data-part="2">
-              <p class="chip"><span>③</span>タイムラインのタスクを長押し</p>
-              <h3><span class="ph">長押し</span><span class="ph">ひとつで、</span><span class="ph">一番上の</span><span class="ph">目的まで</span><span class="ph">たどれる</span></h3>
-              <p>何段下のタスクからでも、目的までの道筋が一度に見えます。</p>
-            </li>
-          </ol>
-          <div class="phone" aria-hidden="true">
-            <canvas class="phone-screen" width="312" height="675"></canvas>
+  <!-- 分ける -->
+  <section class="sec feat">
+    <div class="wrap">
+      <span class="node" data-node style="top:118px;--c:var(--orange)"></span>
+      <div class="grid">
+        <div class="copy">
+          <h2 class="h2 rv"><span class="l">大きな目標を、</span><span class="l">分ける。</span></h2>
+          <p class="p rv d1">目標 → 中間目標 → タスクへ、何段でも。分け方に迷ったら、質問に答えるだけでAIが案を出します。</p>
+          <ul class="rv d2"><li>何段でも分けられる</li><li>AIで分ける（無料は3回まで）</li></ul>
+        </div>
+        <div class="stagebox">
+          <div class="phone"><div class="island"></div><div class="scr grow" id="grow" data-clip="split">
+            <div class="bar"><span>9:41</span><i></i></div>
+            <div class="o-head"><b>2027年 英語を話せるようになる</b><small>期限 2027年12月31日・8%</small><div class="pb"><i style="--pw:8%"></i></div></div>
+            <div class="o-list">
+              <div class="o-mid" style="--c:var(--pink);--w:30%">1〜3月 基礎の単語と文法<span class="ln"></span></div>
+              <div class="o-task done" style="--c:var(--pink)">単語帳を1冊決める</div>
+              <div class="o-task" style="--c:var(--pink)">単語を20個</div>
+              <div class="o-task" style="--c:var(--pink)">文法を1章</div>
+              <div class="o-task" style="--c:var(--pink)">例文を音読10分</div>
+              <div class="o-mid" style="--c:var(--orange)">4〜6月 聞き取り<span class="ln"></span></div>
+              <div class="o-mid" style="--c:var(--teal)">7〜9月 話す練習<span class="ln"></span></div>
+              <div class="o-mid" style="--c:var(--green)">10〜12月 英会話で30分話す<span class="ln"></span></div>
+            </div>
+          </div></div>
+          <div class="callout" id="ask" style="right:-4px;top:58%">
+            <small>AIの質問 1 / 3</small>
+            <b>1日に使える時間は？</b>
+            <div class="q"><span>15分</span><span class="on">30分</span><span>1時間</span></div>
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- ⑤ メールでのお知らせ -->
-    <section class="section signup reveal" id="signup">
-      <h2 class="title"><span class="ph">メールで</span><span class="ph">お知らせを受け取る</span></h2>
-      <!-- Kit form 10083551, drawn in this page's own look: email only. -->
-      <form class="signup-form" action="https://app.kit.com/forms/10083551/subscriptions" method="post" novalidate>
-        <label class="visually-hidden" for="email">メールアドレス</label>
-        <input id="email" name="email_address" type="email" inputmode="email" autocomplete="email" placeholder="メールアドレス" required>
-        <!-- Robot trap: people never see or reach this field; anything typed in it means a program filled the form, and nothing is sent. -->
-        <div class="trap" aria-hidden="true">
-          <label for="lp-check">この欄は空のままにしてください</label>
-          <input id="lp-check" name="lp_check" type="text" tabindex="-1" autocomplete="off">
+  <!-- 置く -->
+  <section class="sec soft feat flip">
+    <div class="wrap">
+      <span class="node" data-node style="top:118px;--c:var(--teal)"></span>
+      <div class="grid">
+        <div class="copy">
+          <h2 class="h2 rv"><span class="l">今日の予定に、</span><span class="l">置く。</span></h2>
+          <p class="p rv d1">分けたタスクを時刻のところへ置けば、それが今日の予定。どのタスクの下にも、つながる目標が出ます。</p>
+          <ul class="rv d2"><li>時刻を決めて置くだけ</li><li>日だけ決めたいことは終日の欄へ</li></ul>
         </div>
-        <button class="button" type="submit">登録する</button>
-        <p class="form-message" role="status" aria-live="polite"></p>
-      </form>
-      <!-- When Kit wants to make sure a person is signing up, its security check (reCAPTCHA) opens here, as Kit's own form would. -->
-      <dialog class="guard" aria-labelledby="guard-title">
-        <div class="guard-panel">
-          <p class="guard-title" id="guard-title">あと1つだけ</p>
-          <p class="guard-body">ロボットでないことを確かめて「Subscribe」を押すと、登録が終わります。</p>
-          <div class="guard-frame-box"><iframe class="guard-frame" title="登録の確認（Kit）"></iframe></div>
-          <button class="guard-close" type="button">閉じる</button>
+        <div class="stagebox">
+          <div class="phone"><div class="island"></div><div class="scr drag" id="drag" data-clip="place">
+            <div class="bar"><span>9:41</span><i></i></div>
+            <div class="t-date">12月15日<small>火曜日・今日</small></div>
+            <div class="t-list">
+              <div class="t-row done" style="--c:var(--green)"><time>6:30</time><span class="dot"></span><span><b>走る</b><em>→ 毎朝走る習慣</em></span></div>
+              <div class="t-row slot7" id="gslot" style="--c:var(--cobalt)"><time>7:30</time><span class="dot"></span><span class="ghost">空き 20分</span><span><b>単語を20個</b><em>→ 2027年 英語を話せるようになる</em></span></div>
+              <div class="t-row" style="--c:var(--cobalt)"><time>21:00</time><span class="dot"></span><span><b>文法を1章</b><em>→ 2027年 英語を話せるようになる</em></span></div>
+              <div class="t-row" style="--c:var(--orange)"><time>22:00</time><span class="dot"></span><span><b>本を30分</b><em>→ 本を12冊読む</em></span></div>
+            </div>
+            <div class="tray">まだ置いていないタスク<div class="tk" id="gsrc">単語を20個</div><div class="tk">例文を音読10分</div></div>
+            <div class="fly" id="gfly">単語を20個</div>
+            <div class="finger" id="gfin"></div>
+          </div></div>
         </div>
-      </dialog>
-      <ul class="notes" role="list">
-        <li>届くのはVisibleのお知らせだけです。いつでも解除できます。</li>
-      </ul>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <!-- ⑥ よくある質問 -->
-    <section class="section faq reveal">
-      <h2 class="title">よくある質問</h2>
-      <details>
-        <summary>対応機種は？</summary>
-        <p>Visibleは、iPhoneのアプリです。</p>
-      </details>
-      <details>
-        <summary>目的やタスクの中身は、どこに保存されますか？</summary>
-        <p>あなたのiPhoneの中だけに保存されます。Visible のサーバーには保存しません。ただし「AIで分ける」を使ったときだけ、その目標の文と、AIからの質問への答えを、AI（米国 Anthropic 社の Claude）に送ります。使う前に一度だけ確認が出ます。送った文は Visible のサーバーには保存せず、AIの学習にも使われません。</p>
-      </details>
-      <details>
-        <summary>無料でAIを使える回数は、どうやって数えていますか？</summary>
-        <p>Apple の DeviceCheck という仕組みで、端末ごとに回数を数えています。アプリを消して入れ直しても回数は戻りません。お名前や連絡先は使いません。</p>
-      </details>
-      <details>
-        <summary>無料で使えますか？</summary>
-        <p>無料で、目的を2つまで使えます。</p>
-      </details>
-    </section>
-  </main>
+  <!-- 戻る -->
+  <section class="sec feat">
+    <div class="wrap">
+      <span class="node" data-node style="top:118px;--c:var(--green)"></span>
+      <div class="grid">
+        <div class="copy">
+          <h2 class="h2 rv"><span class="l">長押しで、</span><span class="l">目標まで戻れる。</span></h2>
+          <p class="p rv d1">タスクを長押しすると、今日の一歩から目標までの道が出ます。何のためにやるのかが、いつでも分かります。</p>
+          <ul class="rv d2"><li>どのタスクからも目標までの道</li><li>目標ごとの進み具合と残りの日数</li></ul>
+        </div>
+        <div class="stagebox">
+          <div class="phone"><div class="island"></div><div class="scr hold" id="hold" data-clip="hold">
+            <div class="bar"><span>9:41</span><i></i></div>
+            <div class="t-date">12月15日<small>火曜日・今日</small></div>
+            <div class="t-list">
+              <div class="t-row done" style="--c:var(--green)"><time>6:30</time><span class="dot"></span><span><b>走る</b><em>→ 毎朝走る習慣</em></span></div>
+              <div class="t-row now" id="hrow" style="--c:var(--cobalt)"><time>7:30</time><span class="dot"></span><span><b>単語を20個</b><em>→ 2027年 英語を話せるようになる</em></span></div>
+              <div class="t-row" style="--c:var(--cobalt)"><time>21:00</time><span class="dot"></span><span><b>文法を1章</b><em>→ 2027年 英語を話せるようになる</em></span></div>
+              <div class="t-row" style="--c:var(--orange)"><time>22:00</time><span class="dot"></span><span><b>本を30分</b><em>→ 本を12冊読む</em></span></div>
+            </div>
+            <div class="dim"></div>
+            <div class="sheet">
+              <small>単語を20個 は、何のため？</small>
+              <ol>
+                <li style="--c:var(--cobalt)">2027年 英語を話せるようになる<span>目標・あと381日・8%</span></li>
+                <li style="--c:var(--pink)">1〜3月 基礎の単語と文法<span>中間目標・30%</span></li>
+                <li>単語を20個<span>今日 7:30〜7:50</span></li>
+              </ol>
+            </div>
+            <div class="ring" id="hring"></div>
+            <div class="finger" id="hfin"></div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <footer class="footer">
-    <a href="https://arrow-way-18d.notion.site/Visible-3e4db63c52a480acbf3bff5df83c6680" target="_blank" rel="noopener">プライバシーポリシー</a>
-    <p>© 2026 Visible</p>
-  </footer>
+  <!-- 習慣 -->
+  <section class="sec mist">
+    <div class="wrap">
+      <span class="node" data-node style="top:118px;--c:var(--cobalt)"></span>
+      <h2 class="h2 rv"><span class="l">続けた日が、</span><span class="l">マスで埋まっていく。</span></h2>
+      <p class="p rv d1">繰り返しのタスクは、そのまま習慣に。今日の分は○を押すだけ。連続の日数で責めたりはしません。</p>
+      <div class="heat" id="heat"></div>
+      <div class="habit-row" id="hab">
+        <span class="ck"></span>
+        <span><b>単語を20個</b><span>→ 2027年 英語を話せるようになる</span></span>
+        <span class="cnt"><span id="hcnt">0</span><small>今月の回数</small></span>
+      </div>
+    </div>
+  </section>
 
-  <script src="main.js" defer></script>
+  <!-- ほかにも -->
+  <section class="sec">
+    <div class="wrap">
+      <span class="node" data-node style="top:118px;--c:var(--pink)"></span>
+      <h2 class="h2 rv"><span class="l">目標に向かう毎日を、</span><span class="l">支える機能。</span></h2>
+      <div class="list rv d1">
+        <div><b>進み具合</b><p>全部の目標で、タスクと中間目標がいくつ終わったかがひと目で分かります。</p></div>
+        <div><b>ロック画面と集中</b><p>タイマーを始めると、ロック画面から完了・延長・追加ができます。</p></div>
+        <div><b>計画と実際</b><p>1日の計画と実際を重ねて、のびた分をひと目で。</p></div>
+        <div><b>今なにする？<span class="tagpro">Pro</span></b><p>迷ったらボタンを押すだけ。今やる1つと、1日の予定をAIと組めます。</p></div>
+        <div><b>ウィジェット</b><p>今のタスクは無料。習慣や進み具合のウィジェットはProで。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 料金 -->
+  <section class="sec mist" id="price">
+    <div class="wrap">
+      <span class="node" data-node style="top:118px;--c:var(--orange)"></span>
+      <h2 class="h2 rv"><span class="l">無料で始めて、</span><span class="l">合えばProへ。</span></h2>
+      <div class="price-grid">
+        <div class="pc free rv d1">
+          <h3>無料</h3>
+          <div class="big"><b>0</b><span class="u">円</span></div>
+          <p class="note">ずっと無料。登録もクレジットカードもいりません</p>
+          <ul>
+            <li>目標2つまで（中間目標とタスクはいくつでも）</li>
+            <li>タイムライン・長押しで目標までの道・通知</li>
+            <li>習慣（直近2か月）・進み具合</li>
+            <li>AIで分ける（合わせて3回まで）</li>
+          </ul>
+        </div>
+        <div class="pc pro rv d2">
+          <h3>Visible Pro</h3>
+          <div class="big"><span class="pre">月あたり約</span><b id="p233">233</b><span class="u">円</span></div>
+          <span class="trial">年額は最初の7日間無料</span>
+          <div class="plans3">
+            <div class="main">年額<b>2,800円</b></div>
+            <div>月額<b>480円</b></div>
+            <div>買い切り<b>9,800円</b></div>
+          </div>
+          <ul>
+            <li>目標をいくつでも</li>
+            <li>今なにする？と、AIで1日の予定を組む</li>
+            <li>AIで分ける（1日30回まで）</li>
+            <li>習慣・計画と実際・統計をすべての期間で</li>
+            <li>すべてのウィジェットとテーマ</li>
+            <li>カレンダーの予定を目標につなぐ</li>
+          </ul>
+        </div>
+      </div>
+      <p class="fine">無料体験の間に解約すれば料金はかかりません。お支払いはApple IDに請求され、期間が終わる24時間前までに解約しない限り自動で更新されます。</p>
+    </div>
+  </section>
+
+  <!-- よくある質問 -->
+  <section class="sec">
+    <div class="wrap">
+      <span class="node" data-node style="top:118px;--c:var(--teal)"></span>
+      <h2 class="h2 rv"><span class="l">よくある質問</span></h2>
+      <div class="faq">
+        <details><summary>どの端末で使えますか？</summary><p>iPhoneのアプリです。</p></details>
+        <details><summary>データはどこに保存されますか？</summary><p>iPhoneの中だけに保存されます。「AIで分ける」「今なにする？」を使うときだけ、確認のあとに目標やタスクの名前をAnthropicのClaudeに送ります。</p></details>
+        <details><summary>登録しなくても使えますか？</summary><p>使えます。アカウントの登録はありません。入れてすぐに始められます。</p></details>
+        <details><summary>AIの分け方が合わないときは？</summary><p>AIが出すのは案です。入れる前に名前を直したり、いらないものを消したりできます。</p></details>
+        <details><summary>Visible Proはいつでもやめられますか？</summary><p>いつでもやめられます。iPhoneの「設定」→ 自分の名前 →「サブスクリプション」からできます。</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 線の終わり：今日 -->
+  <section class="today-sec">
+    <div class="wrap">
+      <span class="node big" data-node data-end style="top:128px;--c:var(--cobalt)"></span>
+      <h2 class="h2 rv"><span class="l">最初の一歩を、</span><span class="l">今日の予定に。</span></h2>
+      <div class="today-card rv d1">
+        <div class="hd">今日<span>12月15日</span></div>
+        <div class="tc-row">
+          <span class="c"></span>
+          <span><time>いま</time><b>Visibleを入れる</b><em>→ あなたの大きな目標</em></span>
+        </div>
+        <div class="cta">
+          <a class="badge" href="https://apps.apple.com/jp/app/id6822317740" aria-label="App Storeからダウンロード">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.2.8c1.3 0 2.1-1.2 2.9-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.4-1-2.4-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>
+            <span>App Storeから<b>ダウンロード</b></span>
+          </a>
+          <small>無料で始められます</small>
+        </div>
+      </div>
+      <div class="mail">
+        <h3>新しい版のお知らせ</h3>
+        <p>大きなアップデートのときだけ、メールでお知らせします。</p>
+        <!-- Kit form 10083551, drawn in this page's own look: email only (sent by signup.js). -->
+        <form class="signup-form" action="https://app.kit.com/forms/10083551/subscriptions" method="post" novalidate>
+          <label class="visually-hidden" for="email">メールアドレス</label>
+          <input id="email" name="email_address" type="email" inputmode="email" autocomplete="email" placeholder="メールアドレス" required>
+          <!-- Robot trap: people never see or reach this field; anything typed in it means a program filled the form, and nothing is sent. -->
+          <div class="trap" aria-hidden="true">
+            <label for="lp-check">この欄は空のままにしてください</label>
+            <input id="lp-check" name="lp_check" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <button class="button" type="submit">登録する</button>
+          <p class="form-message" role="status" aria-live="polite"></p>
+        </form>
+        <!-- When Kit wants to make sure a person is signing up, its security check (reCAPTCHA) opens here, as Kit's own form would. -->
+        <dialog class="guard" aria-labelledby="guard-title">
+          <div class="guard-panel">
+            <p class="guard-title" id="guard-title">あと1つだけ</p>
+            <p class="guard-body">ロボットでないことを確かめて「Subscribe」を押すと、登録が終わります。</p>
+            <div class="guard-frame-box"><iframe class="guard-frame" title="登録の確認（Kit）"></iframe></div>
+            <button class="guard-close" type="button">閉じる</button>
+          </div>
+        </dialog>
+        <ul class="notes" role="list">
+          <li>届くのはVisibleのお知らせだけです。いつでも解除できます。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav>
+      <a href="https://arrow-way-18d.notion.site/Visible-3e4db63c52a480acbf3bff5df83c6680">プライバシーポリシー</a>
+      <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">利用規約</a>
+      <a href="https://arrow-way-18d.notion.site/Visible-3e4db63c52a480b48eebccbf91c23d1d">サポート</a>
+    </nav>
+    <div>© 2026 Visible</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function(s,r){return (r||document).querySelector(s)};
+  var $$ = function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var wait = function(ms){return new Promise(function(r){setTimeout(r,ms)})};
+
+  /* header */
+  var top=$('.top');
+  addEventListener('scroll',function(){top.classList.toggle('on',scrollY>10)},{passive:true});
+
+  /* ---------- the line ---------- */
+  var main=$('#main'), track=$('.track'), fill=$('.fill'), head=$('.head');
+  var nodes=$$('[data-node]'), startN=$('[data-start]'), endN=$('[data-end]');
+  var A=0,B=0;
+  function centerY(el){var r=el.getBoundingClientRect(), m=main.getBoundingClientRect();return r.top-m.top+r.height/2;}
+  function layout(){
+    A=centerY(startN); B=centerY(endN);
+    track.style.top=fill.style.top=A+'px';
+    track.style.height=fill.style.height=(B-A)+'px';
+    head.style.top=A+'px';
+    nodeY=nodes.map(centerY);
+    if(reduce){draw(B);return;}
+    tick();
+  }
+  /* 線の先は、スクロールの位置をそのまま追わず、毎コマ少しずつ近づける（ばねのように滑らかに） */
+  var cur=null, raf=0, nodeY=[];
+  function target(){
+    var m=main.getBoundingClientRect();
+    return reduce? B : Math.max(A, Math.min(B, innerHeight*0.55 - m.top));
+  }
+  function draw(y){
+    var p=(y-A)/Math.max(1,B-A);
+    fill.style.transform='scaleY('+p.toFixed(5)+')';
+    head.style.transform='translateY('+(y-A).toFixed(2)+'px)';
+    head.style.opacity=(p>=0.998)?0:1;
+    for(var i=0;i<nodes.length;i++){
+      var lit = reduce || nodeY[i]<=y+2;
+      if(nodes[i]._lit!==lit){nodes[i]._lit=lit; nodes[i].classList.toggle('lit',lit); nodes[i].classList.toggle('solid',lit);}
+    }
+  }
+  var last=0;
+  function frame(ts){
+    var t=target();
+    if(cur===null){cur=t;}
+    var dt=last?Math.min(64,ts-last):16.7; last=ts;
+    /* 行き過ぎない追いかけ方：残りの距離の一定の割合だけ毎コマ近づく（120Hzの画面でも同じ速さ） */
+    var a=1-Math.pow(1-0.12, dt/16.7);
+    cur+=(t-cur)*a;
+    if(Math.abs(t-cur)<0.3){cur=t;draw(cur);raf=0;last=0;return;}
+    draw(cur);
+    raf=requestAnimationFrame(frame);
+  }
+  function tick(){ if(!raf) raf=requestAnimationFrame(frame); }
+  addEventListener('scroll',tick,{passive:true});
+  addEventListener('resize',layout);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
+  layout(); setTimeout(layout,600); setTimeout(layout,2000);
+
+  /* ---------- reveal on scroll ---------- */
+  function onSee(el,fn,th,repeat){
+    if(!('IntersectionObserver' in window)||reduce){fn(true);return;}
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting){fn(true); if(!repeat)io.unobserve(e.target);}
+      else if(repeat){fn(false);}
+    })},{threshold:th||.35});
+    io.observe(el);
+  }
+  $$('.rv').forEach(function(el){onSee(el,function(v){if(v)el.classList.add('in')},.2)});
+
+  /* helper: move the flying chip from one element to another inside a screen */
+  function rel(el,scr){var a=el.getBoundingClientRect(), b=scr.getBoundingClientRect();return {x:a.left-b.left,y:a.top-b.top,w:a.width,h:a.height};}
+  function flyTo(fly,scr,from,to,ms,arc){
+    return new Promise(function(res){
+      var f=rel(from,scr), t=rel(to,scr);
+      var fx=f.x+8, fy=f.y, tx=t.x+52, ty=t.y+4;
+      var t0=null;
+      fly.style.opacity=1;
+      function step(ts){
+        if(!t0)t0=ts; var k=Math.min(1,(ts-t0)/ms);
+        var e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+        var x=fx+(tx-fx)*e, y=fy+(ty-fy)*e - Math.sin(Math.PI*e)*(arc||40);
+        var rot=Math.sin(Math.PI*e)*-6;
+        fly.style.transform='translate('+x+'px,'+y+'px) rotate('+rot+'deg) scale('+(1+Math.sin(Math.PI*e)*.08)+')';
+        if(k<1)requestAnimationFrame(step); else res();
+      }
+      requestAnimationFrame(step);
+    });
+  }
+  function count(el,to,ms,fmt){
+    var t0=null;
+    function s(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/ms);var e=1-Math.pow(1-k,3);el.textContent=fmt?fmt(Math.round(to*e)):Math.round(to*e);if(k<1)requestAnimationFrame(s);}
+    requestAnimationFrame(s);
+  }
+
+  /* ---------- hero demo loop ---------- */
+  var demo=$('#demo');
+  if(demo){
+    var dpct=$('#dpct'), dbar=$('#dbar'), dfly=$('#dfly'), dsrc=$('#dsrc'), dslot=$('#dslot'), dburst=$('#dburst');
+    var running=false;
+    async function loop(){
+      if(running)return; running=true;
+      while(true){
+        if(demo.classList.contains('real')){running=false;return;}
+        demo.className='scr demo';
+        dfly.style.opacity=0; dbar.style.setProperty('--pw','0%'); dpct.textContent='期限 2027年12月31日・0%';
+        await wait(900);
+        demo.classList.add('m1');            /* 4つの中間目標に分かれる */
+        await wait(1500);
+        demo.classList.add('m2');            /* タスクが出る */
+        await wait(1100);
+        demo.classList.add('pick');          /* 単語を20個をつかむ */
+        await wait(500);
+        dfly.style.transform='translate(0,0)';
+        var f=rel(dsrc,demo); dfly.style.transform='translate('+(f.x+8)+'px,'+f.y+'px)'; dfly.style.opacity=1;
+        await wait(200);
+        demo.classList.add('to-b');          /* 今日のタイムラインへ */
+        await wait(700);
+        await flyTo(dfly,demo,dsrc,dslot,900,60);
+        dfly.style.opacity=0;
+        demo.classList.add('landed');
+        await wait(1300);
+        var r=rel(dslot.querySelector('.dot'),demo);
+        dburst.style.left=(r.x+r.w/2)+'px'; dburst.style.top=(r.y+r.h/2)+'px';
+        demo.classList.add('done');          /* 完了 */
+        dbar.style.setProperty('--pw','8%');
+        count({set textContent(v){dpct.textContent=v}},8,900,function(n){return '期限 2027年12月31日・'+n+'%'});
+        await wait(2600);
+      }
+    }
+    if(reduce){demo.className='scr demo m1 m2 to-b landed done';}
+    else setTimeout(loop,1300);
+  }
+
+  /* ---------- too big → split → fits ---------- */
+  var fit=$('#fit');
+  if(fit){
+    if(reduce){fit.classList.add('ok');}
+    else addEventListener('scroll',function(){
+      var r=fit.getBoundingClientRect();
+      fit.classList.toggle('ok', r.top < innerHeight*0.45);
+    },{passive:true});
+  }
+
+  /* ---------- 分ける ---------- */
+  var grow=$('#grow'), ask=$('#ask');
+  onSee(grow,function(v){
+    if(v){grow.classList.add('go'); if(!grow.classList.contains('real'))setTimeout(function(){ask.classList.add('in')},1500);}
+    else{grow.classList.remove('go'); ask.classList.remove('in');}
+  },.45,true);
+
+  /* ---------- 置く ---------- */
+  var drag=$('#drag'), gfly=$('#gfly'), gsrc=$('#gsrc'), gslot=$('#gslot'), gfin=$('#gfin');
+  var dragBusy=false;
+  async function doDrag(){
+    if(dragBusy||drag.classList.contains('real'))return; dragBusy=true;
+    drag.classList.remove('landed','done'); gsrc.classList.remove('gone'); gfly.style.opacity=0; gfin.style.opacity=0;
+    await wait(600);
+    var f=rel(gsrc,drag);
+    gfin.style.transition='none'; gfin.style.left=(f.x+40)+'px'; gfin.style.top=(f.y+f.h/2)+'px'; gfin.style.opacity=1;
+    await wait(400); gfin.classList.add('press');
+    await wait(300);
+    gsrc.classList.add('gone');
+    var t0=null, t=rel(gslot,drag), fx=f.x+8, fy=f.y, tx=t.x+52, ty=t.y+4;
+    gfly.style.opacity=1;
+    await new Promise(function(res){
+      function s(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/1100);var e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+        var x=fx+(tx-fx)*e, y=fy+(ty-fy)*e;
+        gfly.style.transform='translate('+x+'px,'+y+'px) rotate('+(Math.sin(Math.PI*e)*-5)+'deg) scale(1.06)';
+        gfin.style.left=(x+32)+'px'; gfin.style.top=(y+14)+'px';
+        if(k<1)requestAnimationFrame(s); else res();}
+      requestAnimationFrame(s);
+    });
+    gfin.classList.remove('press'); gfly.style.opacity=0; drag.classList.add('landed');
+    await wait(250); gfin.style.opacity=0;
+    await wait(900); drag.classList.add('done');
+    dragBusy=false;
+  }
+  if(reduce){drag.classList.add('landed','done');gsrc.classList.add('gone');}
+  else onSee(drag,function(v){if(v)doDrag()},.55,true);
+
+  /* ---------- 戻る（長押し） ---------- */
+  var hold=$('#hold'), hrow=$('#hrow'), hring=$('#hring'), hfin=$('#hfin');
+  var holdBusy=false;
+  async function doHold(){
+    if(holdBusy||hold.classList.contains('real'))return; holdBusy=true;
+    hold.classList.remove('open'); hring.style.opacity=0; hfin.style.opacity=0;
+    await wait(700);
+    var r=rel(hrow,hold), cx=r.x+r.w*0.55, cy=r.y+r.h/2;
+    hfin.style.left=cx+'px'; hfin.style.top=cy+'px'; hfin.style.opacity=1;
+    hring.style.left=cx+'px'; hring.style.top=cy+'px'; hring.style.opacity=1;
+    hfin.classList.add('press');
+    var t0=null;
+    await new Promise(function(res){function s(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/900);hring.style.setProperty('--hp',k);hrow.style.transform='scale('+(1-k*.03)+')';if(k<1)requestAnimationFrame(s);else res();}requestAnimationFrame(s)});
+    hfin.classList.remove('press'); hring.style.opacity=0; hfin.style.opacity=0; hrow.style.transform='';
+    hold.classList.add('open');
+    await wait(4200);
+    hold.classList.remove('open');
+    await wait(900);
+    holdBusy=false;
+    if(holdSeen)doHold();
+  }
+  var holdSeen=false;
+  if(reduce){hold.classList.add('open');}
+  else onSee(hold,function(v){holdSeen=v; if(v)doHold();},.55,true);
+
+  /* ---------- 習慣のマス ---------- */
+  var heat=$('#heat'), hab=$('#hab'), hcnt=$('#hcnt');
+  if(heat){
+    ['月','火','水','木','金','土','日'].forEach(function(d){var s=document.createElement('span');s.className='wd';s.textContent=d;heat.appendChild(s);});
+    var pattern='1110111111101111011111110110111111011'.split(''); /* 35日分 + 今日 */
+    var total=35, cells=[];
+    for(var i=0;i<total;i++){var c=document.createElement('span');c.className='cell';heat.appendChild(c);cells.push(c);}
+    var colors=['var(--cobalt)','var(--cobalt)','var(--cobalt)','var(--teal)'];
+    function fillHeat(v){
+      if(!v){cells.forEach(function(c){c.className='cell'});hab.classList.remove('on');hcnt.textContent='0';heat.classList.remove('go');return;}
+      heat.classList.add('go');
+      var n=0;
+      cells.forEach(function(c,i){
+        var last=i===total-1;
+        setTimeout(function(){
+          if(last){c.classList.add('today');return;}
+          if(pattern[i]==='1'){c.classList.add('on');c.style.setProperty('--c',colors[i%4]);n++;}
+          else c.classList.add('miss');
+        }, reduce?0:i*45);
+      });
+      setTimeout(function(){count(hcnt,18,900);},reduce?0:600);
+      setTimeout(function(){hab.classList.add('on');cells[total-1].classList.add('on');hcnt.textContent='19';},reduce?0:total*45+700);
+    }
+    onSee(heat,fillHeat,.4,true);
+  }
+
+
+  /* ---------- 本物の画面収録 ---------- */
+  $$('[data-clip]').forEach(function(scr){
+    var name=scr.getAttribute('data-clip');
+    var v=document.createElement('video');
+    v.className='clip'; v.muted=true; v.defaultMuted=true; v.playsInline=true;
+    v.setAttribute('playsinline',''); v.setAttribute('muted',''); v.preload='metadata';
+    v.loop=(name==='hero'||name==='split');
+    v.poster='assets/lp/'+name+'.jpg';
+    v.src='assets/lp/'+name+'.mp4';
+    v.setAttribute('aria-hidden','true');
+    v.addEventListener('loadeddata',function(){
+      scr.classList.add('real');
+      if(name==='split'&&ask){ask.classList.add('off');}
+    });
+    v.addEventListener('error',function(){v.remove();});
+    v.addEventListener('ended',function(){ setTimeout(function(){ if(v.dataset.seen==='1'){v.currentTime=0; v.play().catch(function(){});} },2200); });
+    scr.appendChild(v);
+    if(reduce){return;}  /* 動きを減らす設定では、最初のコマ（poster）で止める */
+    onSee(scr,function(on){
+      v.dataset.seen=on?'1':'0';
+      if(on){ if(!v.loop){v.currentTime=0;} v.play().catch(function(){}); }
+      else{ v.pause(); }
+    },.45,true);
+  });
+
+  /* ---------- 料金の数字 ---------- */
+  var p233=$('#p233');
+  if(p233&&!reduce)onSee(p233,function(v){if(v)count(p233,233,1000)},.6,false);
+})();
+</script>
+<script src="signup.js" defer></script>
 </body>
 </html>
